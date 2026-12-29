@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><title>群山洄游 · 五海篇</title>
+<link rel="preload" as="image" fetchpriority="high" href="tides-929be2e3ce.webp"><link rel="preload" as="script" href="tide-c24383be39.js"><style>
+:root{--gold:#ffdc9f;--half:#c2dbe1;--serif:'Songti SC','Noto Serif CJK SC',serif;--inset:clamp(20px,3.5vw,70px);font:15px/1.64 'PingFang SC','Microsoft Yahei',sans-serif;color:#f8fcf7;background:#021621;letter-spacing:.045em}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1,h2,p{margin:0}body{overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas,.full{position:fixed;inset:0;width:100%;height:100%}canvas{display:block;outline:0}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.8em;padding:0;background:none;border:0;transition:.25s;white-space:nowrap}
+button:hover{color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button:disabled{opacity:.6;cursor:wait}svg{width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.small{font-size:12px;letter-spacing:.21em;color:var(--gold);font-weight:500}
+.primary{border-radius:48px;padding:15px 30px;color:#082a38;background:linear-gradient(110deg,#ffdfaa,#f4c889);letter-spacing:.16em;font-weight:600;font-size:16px}
+.primary:hover{color:#0e222d;background:#ffeace;box-shadow:0 0 32px #ffca644d}
+#cover{background:linear-gradient(90deg,#01151fc9,transparent 65%),linear-gradient(0deg,#001c2a94,transparent 42%),url(tides-929be2e3ce.webp) center/cover no-repeat;display:flex;align-items:center;z-index:5}
+.intro{margin-left:8vw;padding-bottom:3vh;filter:drop-shadow(0 2px 14px #00263450)}
+.crest{width:85px;height:47px;stroke-width:1.1;color:var(--gold);margin-bottom:14px}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.4}
+h1{font-size:clamp(50px,7.25vw,136px);letter-spacing:.09em;margin-left:-.045em}
+.en{font:500 clamp(10px,1.18vw,20px)/1.4 'Avenir Next',sans-serif;letter-spacing:.42em;color:#e5f8f3;margin:.35em 0 0 .49em}
+.tag{font:500 clamp(16px,1.5vw,28px)/1.65 var(--serif);letter-spacing:.14em;margin:4.6vh 0 5.4vh .2em}
+.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.intro .actions{min-height:55px}
+.foot{position:absolute;left:8vw;right:6vw;bottom:5vh;font-size:12px;color:#e2f1ef;display:flex;align-items:center;gap:10px;letter-spacing:.1em}
+.foot span{margin-left:auto;font-size:11px;letter-spacing:.28em}
+#shade{background:linear-gradient(180deg,#00142766 0%,transparent 19%,transparent 71%,#00101fa6),radial-gradient(ellipse 76% 82%,transparent 47%,#0322374a 92%,#0316229a);pointer-events:none}
+#hud{pointer-events:none;text-shadow:0 2px 6px #00203494}
+#hud button{pointer-events:auto}#top{position:absolute;top:4.5vh;left:var(--inset);display:flex;gap:19px;align-items:center}
+#dial{border-left:2px solid #ffe2a7;padding-left:17px}
+#place{color:var(--gold);font-size:13px;letter-spacing:.18em}
+#goal{font-weight:500;font-size:clamp(16px,1.45vw,23px);margin-top:4px;line-height:1.38;max-width:62vw}
+#tools{position:absolute;right:var(--inset);top:4.5vh;display:flex;gap:10px;align-items:center}
+.icon{height:43px;width:43px;border:1px solid #ffffff55;border-radius:50%;background:#001a2f47;backdrop-filter:blur(10px)}
+#depth{margin-right:15px;letter-spacing:.09em;font:500 17px/1.2 'Avenir Next',sans-serif}
+#target,#fork{position:absolute;text-align:center;transform:translate(-50%,-50%);font-size:13px;white-space:nowrap}
+.point{display:inline-flex;gap:6px;border-radius:18px;background:#002536ab;backdrop-filter:blur(7px);padding:5px 13px;align-items:center;color:#fff5d9;letter-spacing:.08em}
+.point:before{content:"";width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg);margin-right:2px;background:#ecb653}
+#sub{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);line-height:1.7;font:600 clamp(16px,1.4vw,26px)/1.7 var(--serif);letter-spacing:.13em;text-shadow:0 2px 8px #000,0 0 14px #001d2c;width:88%;text-align:center}
+#hint{position:absolute;top:16.7%;left:50%;transform:translateX(-50%);text-align:center;max-width:90vw;width:max-content;padding:7px 18px;border-radius:24px;background:#031d31b3;backdrop-filter:blur(12px);font-size:14px}
+b{font-weight:500;color:var(--gold)}
+#legend{position:absolute;bottom:4.4vh;left:0;right:0;display:flex;justify-content:center;gap:1.6vw;align-items:center;font-size:13px}
+kbd{font:500 12px 'Avenir Next',sans-serif;border:1px solid #ffffff63;background:#02273568;border-radius:6px;padding:3px 7px;margin-right:5px}
+#meter{position:absolute;left:var(--inset);bottom:10%;font-size:12px;color:#e7fcfd;letter-spacing:.16em}
+.line{height:3px;background:#f6fafb4a;border-radius:2px;margin-top:7px;position:relative;width:125px}
+#bar{height:100%;background:#9dffff;box-shadow:0 0 12px #38cdff;width:1%}
+#veil{background:#001520aa;backdrop-filter:blur(15px);display:grid;place-items:center;z-index:3}
+.panel{width:min(480px,92vw);text-align:center;max-height:94vh;padding:22px 12px;overflow:auto;touch-action:pan-y}
+h2{font-size:clamp(31px,4vw,56px);letter-spacing:.12em;margin:12px 0 16px}
+#story{color:#c5dce0;line-height:1.95;white-space:pre-line;margin:1em 0 2em}
+.help{border-top:1px solid #accccc38;padding:14px 0 10px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;margin:10px 0;text-align:left;color:#c8dfe2}
+.row b{font-size:14px}
+input[type=range]{width:43%;accent-color:var(--gold)}.panel .actions{justify-content:center;margin:14px 0 10px}
+#backMenu{margin-top:17px;color:var(--half);font-size:13px}
+#touch{display:none}
+@media(pointer:coarse),(max-width:760px){
+ #touch{display:block;position:absolute;left:5vw;right:5vw;bottom:5%;height:120px}
+ #legend{display:none}#touch button{width:49px;height:49px;position:absolute;background:#00283870;border-radius:50%;border:1px solid #ebffff66}
+ #touch button:active{background:#f3b870a8}
+ [data-code=KeyW]{left:46px;top:-9px}[data-code=KeyS]{left:46px;top:76px}[data-code=KeyA]{left:0;top:34px}[data-code=KeyD]{left:92px;top:34px}
+ [data-code=Space]{right:66px;top:-4px}[data-code=KeyC]{right:66px;top:60px}
+ [data-code=KeyF]{right:2px;top:20px;color:var(--gold)}[data-code=ShiftLeft]{right:2px;top:80px}
+ #meter{bottom:28%}#hint{top:17%;font-size:12px}#sub{bottom:29%}
+ #depth{display:none}.icon{width:35px;height:35px}#tools{gap:6px}
+ .foot span{display:none}.primary{font-size:14px;padding:13px 20px}#top{top:3vh}#tools{top:3vh}#goal{max-width:60vw;font-size:15px}
+}
+@media(max-width:620px){#cover{background-position:26% 50%}.tag{margin:20px 0 28px}.actions{gap:14px}.intro .actions{max-width:79vw}.crest{width:62px;height:38px}.foot{font-size:11px}#meter{bottom:24%}}
+@media(max-height:530px){.crest,.foot{display:none}.tag{margin:8px 0 10px}#hint{top:22%}#touch{bottom:3%;scale:.78}#sub{bottom:5%;max-width:44vw;font-size:12px}#meter{display:none}}
+#entries{text-align:left;margin:14px auto 32px;max-width:388px}
+#entries article{padding:13px 6px;border-top:1px solid #ffffff2e}
+#entries b{display:block;letter-spacing:.12em;margin-bottom:3px}#entries p{font-size:13px;color:#d0e3e6}#entries .empty b{color:#92aab7}
+#read{font-size:13px;color:var(--gold)}
+@media(max-width:620px){#goal{max-width:51vw}#top{left:14px}#tools{right:14px}#hint{top:20%}#hint:empty{display:none}}
+#noticed{font-size:12px;letter-spacing:.1em;color:#a3faf0;margin-top:7px}
+#folios{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:14px}
+#folios button{border-bottom:1px solid transparent;padding:5px 1px;font-size:14px}
+#folios button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#entries .plate{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:13px}
+.plate img{width:100%;transform:scaleY(-1);filter:drop-shadow(0 0 12px #68dcfa30)}
+.plate small{letter-spacing:.01em;color:#96d6da}
+#entries .plate p{margin:5px 0;font-size:13px;line-height:1.6;letter-spacing:.035em}
+#veil .panel:has(#folios:not([hidden])){width:min(605px,97vw);display:flex;flex-direction:column;max-height:96dvh}
+#veil .panel:has(#folios:not([hidden])) h2{font-size:clamp(21px,4vh,36px);margin:.35em 0}
+#veil .panel:has(#folios:not([hidden])) #story{margin:3px auto;font-size:13px;line-height:1.52}
+#entries{overflow:auto;touch-action:pan-y;overscroll-behavior:contain;width:100%;max-width:520px;min-height:8em;margin:10px auto 0;scrollbar-width:thin;scrollbar-color:#71a8b8 transparent}
+</style><meta name="description" content="潜入五片海域，救出幼鳐，重开洄游的航路。支持键盘和触屏。"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="fin.svg"><style id="actionTheme">:root{--foam:#a3ffec;--gold:#ffdc9d;--ink:#051e29;--red:#ff886e;--pad:clamp(19px,3.8vw,90px)}
+.layer,#vignette,#cover,#hitflare{position:fixed;inset:0}
+#cover{z-index:2;pointer-events:none;transition:opacity .9s}
+#cover.ready{opacity:0}
+#vignette{pointer-events:none;box-shadow:inset 0 0 16vw #000c1c70}
+#reticle{z-index:1;pointer-events:none}
+#harbour{display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,13,27,.94),rgba(0,23,36,.52) 40%,transparent 72%),linear-gradient(0deg,#011421d9,transparent 28%);z-index:4}
+.home{margin:0 7.6vw;max-width:525px;padding-bottom:3vh;filter:drop-shadow(0 3px 11px #00121f4d)}
+.home>svg{color:#c9ebeb;margin-bottom:3.8vh}
+.eyebrow,.edge,#sheetTop{font-size:12px;letter-spacing:.21em;color:var(--gold)}
+.home h1{font:500 clamp(74px,9.7vw,164px)/1.12 var(--serif);margin:.07em 0 .04em -.03em;letter-spacing:.065em}
+.edition{font:500 clamp(10px,1.04vw,20px)/1.7 'Avenir Next',sans-serif;letter-spacing:.34em;color:#def8f5}
+.logline{color:#c7e3e5;line-height:1.96;letter-spacing:.075em;font-size:clamp(14px,1.15vw,19px);margin:4.6vh 0}
+.startline,footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.go{border-radius:50px;background:linear-gradient(120deg,#fff2c8,#f8c686);color:var(--ink);padding:15px 29px;font-weight:600;box-shadow:0 5px 36px #daa45629}
+.go:hover{color:var(--ink);filter:brightness(1.08);transform:translateY(-2px)}
+.quiet{margin-top:3.2vh;font-size:13px;color:#b7d9df}
+.edge{position:absolute;left:7.6vw;right:5.5vw;bottom:4vh;display:flex;justify-content:space-between;color:#a5c8d4;letter-spacing:.15em;font-size:11px}
+#flight{pointer-events:none;z-index:3;text-shadow:0 2px 8px #011225,0 0 18px #031b2b;background:linear-gradient(0deg,#031628a0,transparent 18%,transparent 84%,#02172988)}
+#flight button,#pad{pointer-events:auto}
+.route,.scores,.boss,.vitals,.power,#announcement,#guidance,#controlStrip,#pad,#assist{position:absolute}
+.route{left:var(--pad);top:4.4vh;max-width:33vw}
+#area,#bossName,#tally,#controlStrip{font-size:12px;letter-spacing:.105em;color:#edffff}
+#area{color:var(--gold);font-weight:600}
+#objective{font-size:clamp(15px,1.31vw,26px);margin-top:3px;font-weight:500;letter-spacing:.075em}
+.odometer,.boss>div+div{height:3px;margin-top:9px;background:#bce6ff38;width:100%;min-width:min(18vw,255px);position:relative;border-radius:2px;overflow:hidden}
+.odometer i,.boss i{display:block;height:100%;width:0;background:var(--gold);transition:width .22s}
+.scores{display:flex;gap:15px;right:var(--pad);top:4.4vh;align-items:center}
+#score{font:500 clamp(17px,1.7vw,32px)/1 'Avenir Next',sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#chain{color:var(--gold);font-weight:600;font-size:16px}
+#break{border:1px solid #efffff6e;height:38px;width:38px;border-radius:50%;background:#00101d66;letter-spacing:0;font-weight:700}
+.boss{top:5.1vh;left:50%;width:min(27vw,430px);transform:translateX(-50%);text-align:center}
+.boss i{background:linear-gradient(90deg,#fe8066,#ffb981)}
+.boss>div+div{height:5px}
+.vitals{left:var(--pad);bottom:5.3vh}
+#heartbar{display:flex;gap:4px}
+#heartbar i{width:clamp(14px,1.73vw,31px);height:9px;transform:skewX(-21deg);background:var(--foam);box-shadow:0 0 10px #6fffe946}
+#heartbar i.missing{background:#beddec2e;box-shadow:inset 0 0 0 1px #d3faff53}
+#tally{margin-top:10px;font-size:12px;letter-spacing:.065em}
+.power{right:var(--pad);bottom:5vh;display:flex;gap:15px}
+.power button,#assist{width:67px;height:67px;border:1px solid #fff5;border-radius:100%;flex-direction:column;gap:1px;background:radial-gradient(closest-side,#052030,#021520de 91%,transparent 94%),conic-gradient(var(--foam) var(--cd,100%),#19344499 0);color:var(--foam)}
+.power span{font-size:12px;line-height:1.3;color:white}
+.power b{font-size:14px;font-weight:600;letter-spacing:.03em}
+.power button[aria-disabled=true]{color:#b7c4cf}
+#hitflare{box-shadow:inset 0 0 110px #ff512d;opacity:0}
+#announcement,#guidance,#controlStrip{text-align:center;left:50%;transform:translateX(-50%);width:max-content;max-width:76vw}
+#controlStrip{bottom:4vh;font-size:11px;opacity:.78}
+#announcement{top:17%;letter-spacing:.14em;font-size:clamp(15px,1.6vw,28px);font-weight:600;color:#fff1ca;text-shadow:0 1px 5px #011425,0 2px 14px #001b28}
+#guidance{bottom:13%;padding:7px 17px;border-radius:30px;background:linear-gradient(90deg,transparent,rgba(1,18,32,.72) 14% 86%,transparent);font-size:clamp(13px,1.03vw,17px);letter-spacing:.055em}
+#guidance:empty{display:none}
+#charts{z-index:6;display:grid;place-items:center;background:#000c198a;backdrop-filter:blur(11px);padding:14px}
+.sheet{max-width:960px;width:100%;max-height:95dvh;padding:19px 8px;overflow:auto;text-align:center;touch-action:pan-y}
+#headline{font:500 clamp(29px,3.4vw,62px)/1.28 var(--serif);margin:.36em 0 .25em;letter-spacing:.08em}
+#message{margin:13px auto 22px;max-width:620px;width:94%;white-space:pre-line;line-height:1.9;color:#e1f2f3}
+#report{font-size:14px;line-height:2;letter-spacing:.1em;color:var(--gold);white-space:pre-line}
+#preferences{max-width:394px;margin:20px auto}
+#preferences div{display:flex;justify-content:space-between;align-items:center;padding:9px 1px;border-top:1px solid #a2dbe62b}
+#choices{display:flex;gap:16px;justify-content:center;margin:2.5vh 0}
+#choices button{position:relative;display:flex;flex:1;max-width:345px;min-height:196px;border:1px solid #b3e6f340;border-radius:13px;padding:20px;align-items:flex-start;justify-content:flex-start;text-align:left;flex-direction:column;background:linear-gradient(137deg,#234961a1,#062235de)}
+#choices button:hover{border-color:var(--gold);transform:translateY(-3px);background:linear-gradient(135deg,#395c66,#07293b)}
+#choices button small{color:var(--gold);font-size:11px;letter-spacing:.15em}
+#choices button b{font:600 24px/1.42 var(--serif);color:white;letter-spacing:.08em}
+#choices button span{font-size:14px;color:#cee3eb;line-height:1.72}
+#buttons{justify-content:center;margin-top:24px}
+#splash{position:fixed;inset:0;background:#041621;z-index:10}
+#pad,#assist{display:none}
+@media(max-width:920px){#controlStrip{display:none}.power button{width:56px;height:56px}#tally{font-size:10px}.scores{gap:8px}}
+@media(pointer:coarse),(max-width:760px){
+ #pad{display:block;width:100px;height:100px;border:1px solid #dafaff70;background:#011b2c53;border-radius:50%;bottom:6.6vh;left:var(--pad);touch-action:none}
+ #pad i{width:44px;height:44px;border-radius:50%;background:#c1fff37d;position:absolute;top:27px;left:27px;border:1px solid #fff9}
+ #assist{display:flex;right:var(--pad);bottom:6vh;width:72px;height:72px;font-size:14px}
+ .power{bottom:calc(6vh + 83px);gap:9px}
+ .power button{height:51px;width:51px}
+ .vitals{bottom:2vh}#tally,#controlStrip{display:none}
+ #chain{font-size:12px}#area{font-size:10px}
+ #guidance{bottom:26vh;font-size:12px;max-width:84vw}
+ .route{max-width:49vw}#objective{font-size:14px;line-height:1.4}
+ .boss{top:14vh;width:45vw}#announcement{top:24%;font-size:13px}
+ #choices{flex-direction:column;align-items:center;gap:10px}
+ #choices button{min-height:0;width:96%;max-width:460px;padding:13px 17px;gap:5px}
+ #choices button b{font-size:20px}#choices button span{font-size:13px}
+ .home{margin:0 6vw}.home h1{font-size:74px}.edge span+span{display:none}
+ .logline{margin:3vh 0;font-size:13px}
+}
+@media(max-height:560px){.home>svg,.edge,.edition,.quiet{display:none}.home h1{font-size:47px}.logline{margin:2vh 0}.sheet{padding:4px 0}#choices{flex-direction:row;align-items:stretch}#guidance{bottom:13%;max-width:57vw}#message{margin:7px auto}#headline{font-size:26px}#area{font-size:10px}#buttons{margin-top:10px}.power{bottom:5vh;right:calc(var(--pad) + 81px)}.boss{top:4vh;width:22vw}.route{max-width:32vw}#pad{width:84px;height:84px}#pad i{top:19px;left:19px}}
+#flight #noticed{position:absolute;top:13%;left:var(--pad);color:#c4ecdf;font-size:12px}
+#duo{--foam:var(--gold)}
+@media(max-width:760px){#flight #noticed{display:none}.power{gap:5px}.power button{width:47px;height:47px}.power button b{font-size:12px}.power span{font-size:11px}}
+
+.home>svg{width:93px;height:auto}#harbour .quiet button{display:inline-flex}
+#duo[aria-disabled=false]{box-shadow:0 0 22px #ffbf6d83}
+#reticle{position:fixed} #hitflare{pointer-events:none}
+#choices button{white-space:normal;gap:11px;min-width:0}
+#choices button span{width:100%}
+#ping.now{box-shadow:0 0 26px #6cfff3,0 0 5px #fff;transform:scale(1.09)}
+#guidance.now{color:#a8fff8;text-shadow:0 1px 5px #001224}
+@media(max-width:760px){#choices button{gap:3px}}
+@media(max-height:560px){#choices button{min-height:0;padding:10px;gap:5px}#choices button b{font-size:18px}#choices button span{font-size:12px}}
+.quiet{display:flex;gap:2em}
+#trial{padding:12px 22px;border:1px solid #9ce2d773;border-radius:40px;background:#00142352}
+#trial:hover{color:var(--foam);border-color:var(--foam)}
+#trial:after{content:'↗';font-size:12px;opacity:.7}
+#sheetTop{display:block}
+@media(max-width:760px){.startline{gap:10px}.startline button{font-size:13px}.startline .go{padding:14px 17px}#trial{padding:11px 16px}.quiet{gap:16px}.home{max-width:88vw}}
+@media(max-height:560px){.quiet{display:flex;margin-top:2.4vh}}
+
+
+#atlasList{max-width:655px;margin:0 auto;text-align:left}
+#atlasList>div{display:flex;gap:12px;align-items:center;border-top:1px solid #d7f9ff38}
+#atlasList button{font-size:14px}
+#atlasList button:first-child{flex:1;display:grid;grid-template-columns:.34fr 1.2fr 1.3fr .3fr;align-items:center;text-align:left;padding:17px 12px}
+#atlasList button:last-child{border-radius:24px;min-width:150px;padding:6px 15px;border:1px solid #b0e0ef55;color:var(--seaColor);background:#04223366}
+#atlasList button:hover{background:linear-gradient(90deg,#75edff1c,#1435463d)}
+#atlasList strong{font:600 19px var(--serif);letter-spacing:.11em}
+#atlasList button span:first-child,#atlasList button span:last-child{color:var(--seaColor)}
+#flight[data-sea="3"] #guidance{bottom:7%}
+#flight[data-sea="3"] #controlStrip{bottom:2%}
+#flight[data-sea="1"] #guidance{bottom:9%}
+#atlas{color:var(--gold);font-weight:600}
+#nudge{position:absolute;pointer-events:auto;top:12%;right:var(--pad);padding:6px 13px;border:1px solid #ecffff6b;border-radius:30px;background:#07202b94;color:#fff4c6;font-size:13px}
+.sheet[data-mode=seaIntro] #message,.sheet[data-mode=harvest] #message{max-width:535px;font-size:17px}
+@media(max-width:760px){
+ #atlasList>div{gap:5px}#atlasList button:first-child{grid-template-columns:19px 1fr 1fr 15px;padding:15px 0;gap:3px;font-size:11px}
+ #atlasList button:last-child{font-size:11px;min-width:82px;padding:5px 6px}#atlasList strong{font-size:13px;letter-spacing:.015em}
+ #flight[data-sea="3"] #guidance,#flight[data-sea="1"] #guidance{bottom:26%;max-width:73%}
+ #nudge{top:11vh;font-size:11px}
+ .quiet{flex-wrap:wrap;font-size:12px}.edge{font-size:10px}
+ .sheet[data-mode=seaIntro] #message{font-size:14px}
+}
+
+
+#flight[data-sea="1"] #announcement:not(:empty){
+ font-size:clamp(14px,1.35vw,22px);padding:4px 18px;
+ background:#031528b5;border-radius:40px;color:#fff3cd;
+}
+#flight[data-sea="4"] #guidance{bottom:7.7%}
+#flight[data-sea="4"] #controlStrip{bottom:2.3%}
+@media(max-width:760px){#flight[data-sea="4"] #guidance{bottom:22%;font-size:11px}}
+
+</style><style>button.loading:disabled{opacity:.94;transition:background .2s;color:#052534;background:linear-gradient(to right,#ffe5b0 var(--tide),#abc8cd var(--tide));font-variant-numeric:tabular-nums}button.loading{white-space:nowrap}</style></head><body><canvas id="playfield"></canvas><canvas id="reticle"></canvas><div class="lens" id="vignette"></div>
+<div id="cover"></div>
+<main id="harbour" class="layer">
+ <div class="home">
+ <svg width="106" height="49" viewBox="0 0 106 49" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+ <path d="M1 19Q16 12 30 16T53 7Q61 21 76 16T105 19Q70 17 53 38Q36 17 1 19Z M22 23Q37 26 44 35M84 23Q69 26 62 35M53 38V48M46 1l7 6 7-6"/><circle cx="53" cy="23" r="2.7"/></svg>
+ <div class="eyebrow">群 山 洄 游　 /　五海篇</div><h1>破网</h1>
+ <div class="edition">THE FIVE TIDES</div>
+ <p class="logline">救出幼鳐，找回五枚潮印。<br>从绯珊育场到逐雷洋流，重开洄游的航路。</p>
+ <div class="startline"><button class="go" id="sail" disabled>潮水正在汇聚…</button><button id="newDive" hidden>重新出发</button><button id="trial" disabled>守潮挑战</button></div>
+ <div class="quiet"><button id="atlas" disabled>五海航图</button><button id="brief" disabled>操作指南</button><button id="tour">原版探索　·　潮生</button></div></div>
+ <div class="edge"><span id="record">单人行动　 /　 潜航日志</span><span>THE MIGRATING ISLES</span></div>
+</main>
+<section id="flight" class="layer" hidden>
+ <div class="route"><div id="area"></div><div id="objective"></div>
+ <div class="odometer"><i id="distance"></i></div></div>
+ <div class="scores"><span id="score">000000</span><span id="chain"></span><button id="break" aria-label="暂停">Ⅱ</button></div>
+ <div class="boss" id="boss" hidden><div id="bossName"></div><div><i id="bossHp"></i></div></div>
+ <div id="hitflare"></div><div id="noticed" hidden></div><div id="announcement"></div><div id="guidance"></div>
+ <div class="vitals"><div id="heartbar"></div><div id="tally"></div></div>
+ <div class="power"><button id="dodge"><b>空格</b><span>闪避</span></button><button id="ping"><b>F</b><span>声波</span></button><button id="duo"><b>E</b><span>合击</span></button></div>
+ <div id="controlStrip">W A S D　游动　　鼠标　瞄准射击　　空格　闪避　　F　声波反击</div>
+ <button id="nudge" hidden>下一步提示</button><div id="pad"><i></i></div><button id="assist">射击</button>
+</section>
+<section id="charts" class="layer" hidden>
+ <section class="sheet" id="sheet"><small id="sheetTop"></small><h2 id="headline"></h2><p id="message"></p><div id="report"></div>
+ <div id="choices"></div><div id="atlasList" hidden></div>
+ <div id="preferences" hidden>
+  <div><label for="volume">海洋与战斗</label><input type="range" id="volume" min="0" max="100" value="67"></div>
+  <div><label for="soundtrack">配乐</label><input type="range" id="soundtrack" min="0" max="100" value="68"></div>
+  <div>实时画质<button id="detail">精细　↻</button></div>
+ </div>
+ <footer id="buttons"></footer></section>
+</section><div id="splash" hidden></div>
+<template id="classic">
+<canvas id="playfield"></canvas><div id="shade" class="full"></div>
+<div class="full" id="cover">
+<section class="intro">
+<svg viewBox="0 0 94 48" class="crest"><path d="M1 9 Q19 24 38 15 Q47 10 56 15 Q75 24 93 9 Q77 30 56 29 Q50 29 47 46 Q44 29 38 29 Q17 30 1 9 Z M19 19 Q39 29 47 21 Q55 29 75 19 M47 13V2m0 7-6-5m6 6 7-6"/></svg>
+<div class="small">第 一 章　 /　 潮 生</div>
+<h1>群山洄游</h1><div class="en">THE MIGRATING ISLES</div>
+<p class="tag">当海床苏醒，和它一起远游。</p>
+<div class="actions"><button class="primary" disabled id="enter">海流正在汇聚…</button><button id="fresh" hidden>重新下潜</button><button id="canyon">直达双岔峡</button><button id="how">操作说明</button><button id="logbook">潮声手记</button><button id="actionEntry" onclick="location.hash='action';location.reload()">破网行动</button></div>
+</section>
+<div class="foot"><svg viewBox="0 0 24 24"><path d="M3 16V12a9 9 0 1 1 18 0v4M3 15a3 3 0 0 1 3-3h1v9H6a3 3 0 0 1-3-3ZM21 15a3 3 0 0 0-3-3h-1v9h1a3 3 0 0 0 3-3Z"/></svg> 戴上耳机，听见远处的回应<span>单人探索　·　试玩版　01</span></div></div>
+<div id="hud" class="full" hidden>
+<div id="top"><div id="dial"><div id="place"></div><div id="goal"></div><div id="noticed" hidden></div></div></div>
+<div id="tools"><span id="depth"></span><button class="icon" id="notes" title="潮声手记　J" aria-label="潮声手记"><svg viewBox="0 0 24 24"><path d="M4 6c2-3 6-2 8 0 2-2 6-3 8 0v13c-2-2-6-2-8 0-2-2-6-2-8 0ZM12 6v13"/></svg></button><button class="icon" id="mute" aria-label="静音" title="静音 M"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="speaker" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button class="icon" id="pause" aria-label="暂停" title="暂停 Esc"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 6v12M16 6v12"/></svg></button></div>
+<div class="point" id="target" hidden></div><div class="point" id="fork" hidden></div>
+<div id="hint" hidden></div><div id="sub" aria-live="polite"></div>
+<div id="meter"><span id="pace">自由潜游</span><div class="line"><div id="bar"></div></div></div>
+<div id="legend">
+<span><kbd>W S</kbd>前后</span><span><kbd>A D</kbd>左右</span><span><kbd>空格 / C</kbd>上浮 / 下潜</span><span><kbd>F</kbd>呼唤</span><span><kbd>Shift</kbd>借流</span><span><kbd>Q</kbd>特写</span><span><kbd>Esc</kbd>菜单</span>
+</div>
+<div id="touch"><button data-code="KeyW">↑</button><button data-code="KeyS">↓</button><button data-code="KeyA">←</button><button data-code="KeyD">→</button><button data-code="Space">浮</button><button data-code="KeyC">潜</button><button data-code="KeyF">呼唤</button><button data-code="ShiftLeft">借流</button></div>
+</div>
+<div id="veil" class="full" hidden><section class="panel">
+<div id="overline" class="small"></div><h2 id="heading"></h2>
+<p id="story"></p>
+<div id="folios" hidden><button id="sightBook">鱼群图鉴</button><button id="echoBook">海洋回声</button></div><div id="entries" hidden></div><div id="guide" class="help">
+<div class="row"><span>前进 / 后退　·　左右平移</span><b>W S　·　A D</b></div>
+<div class="row"><span>上浮 / 下潜　·　环顾</span><b>空格 / C　·　拖动画面</b></div>
+<div class="row"><span>发出双音　·　观察幼鳐</span><b>F　·　按住 Q</b></div>
+<div class="row"><span>借流前进　·　松手滑行</span><b>按住 Shift</b></div>
+<div class="row"><span>隐藏界面　·　暂停</span><b>H　·　Esc</b></div>
+<div class="row"><label for="soundLevel">海洋音量</label><input type="range" id="soundLevel" max="100" value="70"></div>
+<div class="row"><label for="musicLevel">配乐音量</label><input id="musicLevel" type="range" max="100" value="82"></div>
+<div class="row"><span>实时画质</span><button id="quality">精细　↻</button></div>
+</div>
+<div class="actions"><button id="resume" class="primary">继续游动</button><button id="retry">返回岔口</button></div>
+<div id="endLinks"><button id="read">潮声手记</button>　　<button id="backMenu">返回标题</button></div>
+</section></div>
+</template><script>var L=["breath-f18485a7bc.mp3","call-8d6d57c5a2.mp3","reply-8a163f99eb.mp3","rise-be2aff0f7c.mp3","score-906174f1da.mp3","water-89eab71bd8.mp3","cast-486b41c656.bin","reef-a2b7908c60.bin","light-c2f3420c7d.bin","tides-929be2e3ce.webp","brain-coral-specimen_diff_2k-05f1d1e52e.webp","coast_rocks_05_arm_2k-e610fb57fa.jpg","coast_rocks_05_diff_2k-3e95fdf095.jpg","coast_rocks_05_nor_gl_2k-2392a5d3ac.jpg","coastal_cliff_02_arm_2k-0aa3a5dc63.jpg","coastal_cliff_02_diff_2k-f2d65dfc34.jpg","coastal_cliff_02_nor_gl_2k-98f4d74f4f.jpg","rock_face_01_arm_2k-4738d73c0c.jpg","rock_face_01_diff_2k-447525a84e.jpg","rock_face_01_nor_gl_2k-751749444a.jpg","rock_face_04_arm_2k-37698fe51b.jpg","rock_face_04_diff_2k-297035d0c9.jpg","rock_face_04_nor_gl_2k-56541dd68f.jpg","sea-fan-coral_diff_2k-53017d55b9.jpg","staghorn-coral-specimen_diff_2k-8d83a97b13.webp","table-coral_diff_2k-e118ae948f.jpg","tides-7f923467ed.png","colors-d9ce05f339.bin","depth-8feabe59f1.bin"];var C=["depth-8feabe59f1.bin",1165005,"depth-fb05ed0ce7.js"];var S=[["cast-486b41c656.bin",2375868],["reef-a2b7908c60.bin",2689544],["colors-d9ce05f339.bin",1956350]];(()=>{const d=location.hash==="#explore";d?(document.getElementById("actionTheme").remove(),document.body.replaceChildren(document.getElementById("classic").content),document.title="\u7FA4\u5C71\u6D04\u6E38 \xB7 \u6F6E\u751F"):document.getElementById("classic").remove();const c=document.querySelector(d?"#enter":"#sail"),x=document.querySelector(d?".tag":".logline"),h=S,j=h.map(()=>0),A=h.reduce((e,t)=>e+t[1],0);let u=!1,m=0,g;function w(e,t="\u8F7D\u5165\u6D77\u57DF"){u||(m=Math.max(m,e),c.textContent=t+"\u3000"+m+"%",c.style.setProperty("--tide",m+"%"))}function _(e){u||(u=!0,clearTimeout(g),console.error(e),c.disabled=!1,c.textContent="\u91CD\u65B0\u52A0\u8F7D",c.onclick=()=>location.reload(),x.textContent=/WebGL|WebAssembly/i.test(String(e))?"\u8BF7\u5728\u652F\u6301 WebGL 2 \u7684\u6D4F\u89C8\u5668\u6253\u5F00\uFF0C\u5E76\u5F00\u542F\u56FE\u5F62\u52A0\u901F\u3002":"\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002",c.classList.remove("loading"))}function I(){u=!0,clearTimeout(g),c.classList.remove("loading"),performance.mark("playable")}c.classList.add("loading"),w(1),g=setTimeout(()=>_(Error("timeout")),9e4);const G=Promise.resolve().then(async()=>{if(!window.caches)return;const t=await caches.open("five-tides-assets-v1"),o=new Set(L);return t.keys().then(s=>s.forEach(r=>{o.has(r.url.split("/").pop())||t.delete(r)})).catch(()=>{}),t}).catch(()=>null);async function k(e,t,o,s="auto"){const r=await Promise.race([G,new Promise(a=>setTimeout(a,150))]);if(r)try{const a=await r.match(e);if(a){const l=await a.arrayBuffer();if(l.byteLength===t)return o?.(t),l}}catch{}for(let a=0;a<3;a++){let l=new AbortController,y;const B=()=>{clearTimeout(y),y=setTimeout(()=>l.abort(),12500)};try{B();const i=await fetch(e,{signal:l.signal,priority:s,cache:a?"reload":"default"});if(!i.ok)throw Error("HTTP "+i.status);const p=i.body?.getReader?.();let f;if(p){const W=new Uint8Array(t);let b=0;for(;;){const E=await p.read();if(E.done)break;B(),W.set(E.value,b),b+=E.value.length,o?.(b)}if(b!==t)throw Error("incomplete "+e);f=W.buffer}else f=await i.arrayBuffer();if(f.byteLength!==t)throw Error("invalid "+e);return o?.(t),r&&r.put(e,new Response(f)).catch(()=>{}),f}catch(i){if(a===2)throw i;await new Promise(p=>setTimeout(p,(a+1)*350))}finally{clearTimeout(y)}}}window.tide={load:k,done:I,show:w,fail:_,classic:d},window.tide.start=Promise.all(h.map(([e,t],o)=>k(e,t,s=>{j[o]=s,w(1+Math.floor(87*j.reduce((r,a)=>r+a,0)/A))}))).catch(e=>(_(e),null));const[M,R,q]=C,T=navigator.connection;let n,P=!1;const D=new Promise(e=>{if(T?.saveData||/2g|3g/.test(T?.effectiveType)||!window.Worker)return e(null);try{n=new Worker(q),n.onerror=()=>e(null),n.onmessage=t=>e(t.data),k(M,R,null,"low").then(t=>{P=!0,n?.postMessage(t,[t])}).catch(()=>e(null))}catch{e(null)}});window.tide.depth=async()=>{const e=await Promise.race([D,new Promise(t=>setTimeout(()=>t(null),P?900:90))]);return n?.terminate(),n=null,performance.mark(e?"baked":"realtime"),window.tide.depth=null,e};function v(e=!1){const t=document.createElement("script");t.src="tide-c24383be39.js"+(e?"?retry=1":""),t.fetchPriority="high",t.onerror=()=>e?_(Error("bundle")):v(!0),document.head.appendChild(t)}v()})();
+</script></body></html>
